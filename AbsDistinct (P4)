@@ -1,0 +1,32 @@
+def Q4(A,N):
+  if N == 0:
+    return 0
+  if not (1 <= N <= 100000):
+    raise ValueError("N must range from 1 to 100,000.")
+  if not (-2147483648 <= min(A) & max(A) <= 2147483648):
+    raise ValueError("Any members of A must range from −2,147,483,648 to 2,147,483,648.")
+    #this one felt like a phone number to type
+  left = 0
+  right = (N-1)
+  distinct_count = 0
+  last_abs = -1
+  while left <= right:
+    L_value = abs(A[left])
+    R_value = abs(A[right]) #counts the last absolute value
+    if L_value > R_value:
+      current_abs = L_value
+      left = left + 1
+    else:
+      current_abs = R_value
+      right = right - 1 #both sides has the exact same value 
+    
+    if current_abs != last_abs:
+      distinct_count = distinct_count + 1
+      last_abs = current_abs #this will increment if the last absolute value is not seen yet
+  return distinct_count
+
+#test array
+A = [-10, -5, -3, -1, 0, 3, 6, 17]
+A.sort() #sort it, just in case 
+N = len(A)
+print(Q4(A, N))
