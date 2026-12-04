@@ -1,0 +1,44 @@
+def Q9(A, B, C): #A & B is the coordinates that describes the plank, c is the nails
+    N = len(A)
+    M = len(C)
+    if not (0 <= N <= 30000):
+     raise ValueError("N must range from 0 to 30,000.") #why is this even really needed
+    if not (0 <= M <= 30000):
+     raise ValueError("M must range from 0 to 30,000.")
+    maxPosition = max(max(B), max(C)) * 2 #maximum possible coordinate values
+    low = 1
+    high = M
+    result = -1
+
+    while low <= high: #binary search
+        mid = (low + high) // 2
+        if enoughNails(A, B, C, mid, maxPosition):
+            result = mid
+            high = mid - 1
+        else:
+            low = mid + 1
+    return result
+
+def enoughNails(A, B, C, num_nails, maxPosition):
+    #a prefix sum array for nail positions
+    nails = [0] * (maxPosition + 1)
+    for i in range(num_nails):
+        nails[C[i]] = 1 #this checks if the plank has at least one nail
+
+    #Build prefix sums
+    prefix_sum = [0] * (maxPosition + 1)
+    for i in range(1, len(prefix_sum)):
+        prefix_sum[i] = prefix_sum[i - 1] + nails[i]
+
+    #check if every plank [A[i], B[i]] contains at least one nail
+    for i in range(len(A)):
+        start = A[i]
+        end = B[i]
+        if prefix_sum[end] - prefix_sum[start - 1] == 0:
+            return False
+    return True
+
+A = [1,3,4,7,8] #test values
+B = [4,5,7,8,9]
+C = [4,6,3,10,8]
+print("Minimum nails needed: "+ str(Q9(A,B,C)))
