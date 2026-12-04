@@ -1,0 +1,23 @@
+def Q10(M,A):
+ N = len(A)
+ if not (1 <= N <= 100000):
+  raise ValueError("N must range from 1 to 100,000.")
+ if not (0 <= M <= 100000):
+  raise ValueError("M must range from 0 to 100,000.")
+ if not (0 <= min(A) and max(A) <= M):
+  raise ValueError("Members of A needs to range from 0 to M.") #restrictions
+ seen = [False] * (M + 1)
+ left = 0 
+ total_slice = 0 #declaring
+ for right in range(N): 
+  while seen[A[right]]:
+    seen[A[left]] = False
+    left = left + 1 
+  seen[A[right]] = True #adds the current element to the active window 
+  total_slice = total_slice + (right - left + 1)
+ return total_slice #each sub slice at right and left would be distinct
+
+#test array
+A = [4,5,5,3,1,9,11]
+M = max(A) #Define M based on the max value in A
+print(Q10(M,A))
