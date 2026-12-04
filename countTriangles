@@ -1,0 +1,20 @@
+def Q6(A):
+  N = len(A)
+  if len(A) < 3: #this narrows down if there is not triangular triplet
+    return 0 
+  if not (0 <= N <= 1000):
+    raise ValueError("N must range from 0 to 1,000.")
+  if not (1 <= min(A) & max(A) <= 100000000):
+    raise ValueError("Any members of A must range from 1 to 1,000,000,000.") #restrictions
+  A.sort() #sort 
+  triangles = 0 #variable for the amount of triangles
+  for x in range(0,(N-2)):
+   z = x + 2 #z is bigger than x by 2
+   for y in range((x+1), (N-1)):
+    while z < N and A[x] + A[y] > A[z]: 
+      z = z + 1
+    triangles = triangles + (z-y-1) #all elements between y + 1 and z + 1 form triangles whilst the inequality holds
+  return triangles
+#test array 
+A = [100,324,55,1111,888,212,777,545]
+print(Q6(A))
